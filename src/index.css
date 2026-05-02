@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bento-bg: #020617;
+  --color-bento-panel: #0f172a;
+  --color-bento-border: #1e293b;
+  --color-neon-cyan: #06b6d4;
+  --color-neon-fuchsia: #d946ef;
+  
+  --color-retro-bg: #050505;
+  --color-retro-panel: #0a0a0a;
+  --color-retro-text: #33ff33;
+  --color-retro-border: #1a4a1a;
+
+  --color-min-bg: #ffffff;
+  --color-min-panel: #f8fafc;
+  --color-min-text: #0f172a;
+  --color-min-border: #e2e8f0;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-bento-bg text-slate-100 font-sans antialiased transition-colors duration-500 overflow-y-auto;
+    scrollbar-gutter: stable;
+  }
+
+  /* Custom Scrollbar for the whole page */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900/50;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full hover:bg-cyan-500/50 transition-colors border-2 border-slate-900;
+  }
+
+  /* Theme Overrides */
+  .theme-retro {
+    @apply bg-retro-bg text-retro-text;
+  }
+  .theme-retro .bento-card {
+    @apply bg-retro-panel border-retro-border text-retro-text rounded-none;
+    box-shadow: inset 0 0 10px rgba(51, 255, 51, 0.1);
+  }
+  
+  .theme-minimal {
+    @apply bg-min-bg text-min-text;
+  }
+  .theme-minimal .bento-card {
+    @apply bg-min-panel border-min-border text-min-text rounded-lg shadow-sm;
+  }
+}
+
+@layer components {
+  .bento-card {
+    @apply bg-slate-900/50 border border-slate-800 rounded-[2rem] overflow-hidden transition-all duration-300;
+  }
+  
+  .neon-text-gradient {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500;
+  }
+  
+  .theme-retro .neon-text-gradient {
+    @apply bg-none text-retro-text;
+    text-shadow: 0 0 8px rgba(51, 255, 51, 0.5);
+  }
+
+  .theme-minimal .neon-text-gradient {
+    @apply bg-none text-min-text;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(6, 182, 212, 0.1), transparent);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 50;
+}

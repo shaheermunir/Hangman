@@ -1,0 +1,6 @@
+{
+  "name": "Hangman",
+  "description": "A cyberpunk-themed Hangman game with neon aesthetics, multiple difficulty levels, and animated gameplay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
